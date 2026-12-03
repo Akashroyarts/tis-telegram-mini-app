@@ -244,6 +244,7 @@
   <script>
     (() => {
       const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+	  const N8N_WEBHOOK_URL = 'https://expansion-curator-obsolete.ngrok-free.dev/webhook-test/tis-seo-submit';
       if (tg) {
         tg.ready();
         tg.expand();
@@ -307,28 +308,57 @@
           source: 'telegram-mini-app'
         };
 
-        // Frontend preview/save only. Connect this payload to the n8n webhook in the next step.
-        try {
-          sessionStorage.setItem('tisLatestSubmission', JSON.stringify(payload));
-        } catch (_) {}
+        
+try {
+  sessionStorage.setItem(
+    'tisLatestSubmission',
+    JSON.stringify(payload)
+  );
+} catch (_) {}
 
-        button.disabled = true;
-        button.textContent = 'Details captured ✓';
-        status.textContent = 'Form details captured on this device. n8n submission is not connected yet.';
-        status.classList.add('ok');
+button.disabled = true;
+button.textContent = 'Submitting...';
+status.className = 'status';
+status.textContent = 'Sending song details to TIS...';
 
-        if (tg) {
-          try {
-            tg.sendData(JSON.stringify(payload));
-          } catch (_) {}
-        } else {
-          console.log('TIS submission payload:', payload);
-        }
+fetch(N8N_WEBHOOK_URL, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify(payload)
+})
+.then(async (response) => {
+  if (!response.ok) {
+    throw new Error('HTTP Error: ' + response.status);
+  }
 
-        setTimeout(() => {
-          button.disabled = false;
-          button.innerHTML = 'Submit song details <span aria-hidden="true">↗</span>';
-        }, 1800);
+  status.textContent = 'Successfully sent to n8n!';
+  status.classList.add('ok');
+  button.textContent = 'Submitted ✓';
+
+  if (tg && typeof tg.showAlert === 'function') {
+    tg.showAlert('Song details sent successfully!');
+  }
+})
+.catch((error) => {
+  console.error('Webhook error:', error);
+
+  status.textContent =
+    'Submission failed: ' + error.message;
+
+  status.classList.add('error');
+  button.textContent = 'Try again';
+})
+.finally(() => {
+  button.disabled = false;
+
+  setTimeout(() => {
+    button.innerHTML =
+      'Submit song details <span aria-hidden="true">↗</span>';
+  }, 2200);
+});
+
       });
 
       updateProgress();
