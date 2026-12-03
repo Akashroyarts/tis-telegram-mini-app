@@ -117,15 +117,69 @@
           <div class="field"><label for="artistName">Main artist <span class="required">*</span></label><input id="artistName" name="artistName" required placeholder="Artist / band name"></div>
           <div class="field"><label for="featuredArtist">Featured artist <span class="optional">Optional</span></label><input id="featuredArtist" name="featuredArtist" placeholder="Featured artist"></div>
           <div class="field"><label for="versionStyle">Version / style</label>
-            <select id="versionStyle" name="versionStyle">
-              <option value="">Select version</option><option>Original / Official</option><option>Slowed + Reverb</option><option>Super Slowed</option><option>Sped Up</option><option>Nightcore</option><option>Lo-fi</option><option>Remix</option><option>Instrumental</option><option>Acoustic</option><option>Other</option>
-            </select>
+            <input id="versionStyle" name="versionStyle" list="versionOptions" placeholder="Search or type your own version..." autocomplete="off">
+            <datalist id="versionOptions">
+              <option value="Original / Official"><option value="Official Audio"><option value="Official Music Video">
+              <option value="Slowed"><option value="Slowed + Reverb"><option value="Super Slowed"><option value="Ultra Slowed">
+              <option value="Sped Up"><option value="Super Sped Up"><option value="Nightcore"><option value="Daycore">
+              <option value="Reverb"><option value="Echo"><option value="8D Audio"><option value="8D Audio + Reverb">
+              <option value="Lo-fi Version"><option value="Acoustic Version"><option value="Piano Version"><option value="Guitar Version">
+              <option value="Instrumental"><option value="Karaoke"><option value="Live Version"><option value="Live Session">
+              <option value="Remix"><option value="Mashup"><option value="Cover"><option value="Unplugged">
+              <option value="Orchestral Version"><option value="Ambient Version"><option value="Remastered"><option value="Reimagined">
+              <option value="Visualizer"><option value="Lyrics Video"><option value="Fan-made Edit"><option value="Other">
+            </datalist>
+            <div class="hint">Type to search suggestions, or enter any custom version.</div>
           </div>
-          <div class="field"><label for="mood">Mood / vibe <span class="optional">Optional</span></label><input id="mood" name="mood" placeholder="Dreamy, nostalgic, romantic..."></div>
-          <div class="field"><label for="genre">Genre <span class="optional">Optional</span></label><input id="genre" name="genre" placeholder="Indie, pop, electronic..."></div>
+          <div class="field"><label for="mood">Mood / vibe <span class="optional">Optional</span></label>
+            <input id="mood" name="mood" list="moodOptions" placeholder="Search or type a mood..." autocomplete="off">
+            <datalist id="moodOptions">
+              <option value="Romantic"><option value="Sad"><option value="Melancholic"><option value="Heartbroken">
+              <option value="Emotional"><option value="Nostalgic"><option value="Dreamy"><option value="Peaceful">
+              <option value="Calm"><option value="Relaxing"><option value="Chill"><option value="Lo-fi">
+              <option value="Hopeful"><option value="Uplifting"><option value="Inspirational"><option value="Motivational">
+              <option value="Happy"><option value="Feel-good"><option value="Playful"><option value="Fun">
+              <option value="Energetic"><option value="Powerful"><option value="Hype"><option value="Aggressive">
+              <option value="Dark"><option value="Mysterious"><option value="Eerie"><option value="Haunting">
+              <option value="Cinematic"><option value="Epic"><option value="Atmospheric"><option value="Ethereal">
+              <option value="Sensual"><option value="Intimate"><option value="Warm"><option value="Bittersweet">
+              <option value="Lonely"><option value="Reflective"><option value="Spiritual"><option value="Meditative">
+              <option value="Summer Vibes"><option value="Late Night Vibes"><option value="Rainy Day Vibes"><option value="Road Trip Vibes">
+            </datalist>
+            <div class="hint">Type to search suggestions, or enter your own mood.</div>
+          </div>
+          <div class="field"><label for="genre">Genre <span class="optional">Optional</span></label>
+            <input id="genre" name="genre" list="genreOptions" placeholder="Search or type a genre..." autocomplete="off">
+            <datalist id="genreOptions">
+              <option value="Pop"><option value="Indie Pop"><option value="Dream Pop"><option value="Synth-pop">
+              <option value="Alternative Pop"><option value="Electropop"><option value="K-pop"><option value="J-pop">
+              <option value="Rock"><option value="Alternative Rock"><option value="Indie Rock"><option value="Soft Rock">
+              <option value="Pop Rock"><option value="Punk Rock"><option value="Post-rock"><option value="Metal">
+              <option value="Hip-hop"><option value="Rap"><option value="Trap"><option value="Drill">
+              <option value="R&B"><option value="Contemporary R&B"><option value="Soul"><option value="Neo-soul">
+              <option value="Electronic"><option value="EDM"><option value="House"><option value="Deep House">
+              <option value="Techno"><option value="Trance"><option value="Dubstep"><option value="Drum and Bass">
+              <option value="Ambient"><option value="Downtempo"><option value="Chillout"><option value="Lo-fi Hip-hop">
+              <option value="Jazz"><option value="Blues"><option value="Funk"><option value="Disco">
+              <option value="Classical"><option value="Orchestral"><option value="Soundtrack"><option value="Cinematic">
+              <option value="Acoustic"><option value="Folk"><option value="Indie Folk"><option value="Country">
+              <option value="Reggae"><option value="Dancehall"><option value="Latin"><option value="Afrobeats">
+              <option value="World"><option value="Devotional"><option value="Gospel"><option value="Qawwali">
+              <option value="Hindustani Classical"><option value="Carnatic"><option value="Indian Pop"><option value="Bollywood">
+              <option value="Hindi Indie"><option value="Bengali"><option value="Punjabi"><option value="Bhojpuri">
+              <option value="Acapella"><option value="Instrumental"><option value="Experimental"><option value="Fusion">
+            </datalist>
+            <div class="hint">Type to search suggestions, or enter your own genre.</div>
+          </div>
           <div class="field"><label for="language">Language <span class="optional">Optional</span></label><input id="language" name="language" placeholder="Hindi, English, Bengali..."></div>
           <div class="field"><label for="releaseType">Release type</label>
-            <select id="releaseType" name="releaseType"><option value="">Select type</option><option>Single</option><option>Album</option><option>EP</option><option>Mixtape</option><option>Other</option></select>
+            <input id="releaseType" name="releaseType" list="releaseTypeOptions" placeholder="Search or type release type..." autocomplete="off">
+            <datalist id="releaseTypeOptions">
+              <option value="Single"><option>Album</option><option>EP</option><option>Mixtape</option>
+              <option>Compilation"><option>Soundtrack</option><option>Deluxe Edition</option><option>Live Album</option>
+              <option>Demo"><option>Demo Tape</option><option>Promo Release</option><option>Other</option>
+            </datalist>
+            <div class="hint">You can also type a custom release type.</div>
           </div>
           <div class="field"><label for="albumName">Album / EP name <span class="optional">Optional</span></label><input id="albumName" name="albumName" placeholder="Album or EP title"></div>
           <div class="field"><label for="releaseYear">Release year <span class="optional">Optional</span></label><input id="releaseYear" name="releaseYear" inputmode="numeric" placeholder="2026"></div>
