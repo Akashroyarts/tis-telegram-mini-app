@@ -1,1 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>The INDIE Studio | SEO Studio</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg:#f5f5f5; --surface:#fff; --ink:#171717; --muted:#737373;
+      --line:#e7e7e7; --soft:#f1f1f1; --accent:#171717; --radius:16px;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    button,input,select,textarea { font:inherit; }
+    .app { width:min(100%,760px); margin:0 auto; padding:22px 16px 110px; }
+    .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:26px; }
+    .brand { font-size:20px; font-weight:850; letter-spacing:-1px; }
+    .brand span { font-weight:400; color:#777; }
+    .pill { border:1px solid var(--line); border-radius:99px; padding:7px 10px; font-size:10px; letter-spacing:1px; font-weight:700; color:#666; background:#fff; }
+    .eyebrow { font-size:10px; font-weight:750; letter-spacing:1.5px; color:#888; margin-bottom:9px; }
+    h1 { font-size:30px; line-height:1.08; letter-spacing:-1.3px; margin:0 0 9px; }
+    .intro { color:var(--muted); font-size:13px; line-height:1.55; margin:0 0 22px; }
+    .progress { display:flex; gap:5px; margin:0 0 22px; }
+    .progress i { height:3px; border-radius:9px; flex:1; background:#dedede; }
+    .progress i.active { background:#171717; }
+    .section { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px; margin-bottom:12px; }
+    .section-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:17px; }
+    .section-title { font-size:14px; font-weight:750; letter-spacing:-.2px; }
+    .section-num { color:#999; font-size:10px; font-weight:750; letter-spacing:1px; }
+    .field { margin-bottom:14px; }
+    .field:last-child { margin-bottom:0; }
+    label { display:block; font-size:10px; font-weight:750; letter-spacing:.8px; color:#666; margin:0 0 7px; }
+    input,select,textarea { width:100%; border:1px solid #e5e5e5; border-radius:10px; background:#fff; color:#171717; padding:12px 12px; outline:none; font-size:13px; transition:border .15s; }
+    input:focus,select:focus,textarea:focus { border-color:#777; }
+    input::placeholder,textarea::placeholder { color:#aaa; }
+    textarea { resize:vertical; min-height:90px; line-height:1.5; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; }
+    .hint { font-size:11px; color:#929292; line-height:1.45; margin-top:6px; }
+    .optional { color:#aaa; font-weight:500; letter-spacing:0; }
+    .actions { position:fixed; bottom:0; left:0; right:0; background:rgba(255,255,255,.94); backdrop-filter:blur(12px); border-top:1px solid var(--line); padding:12px 16px calc(12px + env(safe-area-inset-bottom)); z-index:5; }
+    .actions-inner { width:min(100%,760px); margin:auto; display:flex; gap:10px; }
+    .btn { border:0; border-radius:11px; padding:14px 18px; font-size:13px; font-weight:750; cursor:pointer; }
+    .btn-primary { background:#171717; color:white; flex:1; }
+    .btn-secondary { background:#f0f0f0; color:#333; }
+    .note { background:#f8f8f8; border:1px dashed #ddd; border-radius:12px; padding:12px; font-size:11px; line-height:1.5; color:#777; }
+    .hidden { display:none !important; }
+    .toast { position:fixed; top:16px; left:50%; transform:translateX(-50%); background:#171717; color:white; border-radius:10px; padding:11px 15px; font-size:12px; z-index:20; box-shadow:0 5px 25px #0002; }
+    @media (max-width:520px) {
+      .app { padding:18px 13px 105px; }
+      h1 { font-size:27px; }
+      .section { padding:16px; }
+      .grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand">TIS<span>.</span></div>
+      <div class="pill">THE INDIE STUDIO</div>
+    </header>
 
+    <div class="eyebrow">YOUTUBE SEO WORKSPACE</div>
+    <h1>Create a new<br>SEO project.</h1>
+    <p class="intro">Add your release details below. TIS will use this information to prepare your YouTube metadata and promotional content for review.</p>
+    <div class="progress" aria-label="Form sections">
+      <i class="active"></i><i class="active"></i><i class="active"></i><i class="active"></i><i class="active"></i>
+    </div>
+
+    <form id="seoForm">
+      <section class="section">
+        <div class="section-head"><div class="section-title">Song information</div><div class="section-num">01 / 05</div></div>
+        <div class="field"><label for="songName">SONG NAME *</label><input id="songName" name="songName" required placeholder="Enter song name"></div>
+        <div class="grid">
+          <div class="field"><label for="artistName">MAIN ARTIST *</label><input id="artistName" name="artistName" required placeholder="Artist name"></div>
+          <div class="field"><label for="featuredArtist">FEATURED ARTIST <span class="optional">OPTIONAL</span></label><input id="featuredArtist" name="featuredArtist" placeholder="Featuring / collab"></div>
+        </div>
+        <div class="grid">
+          <div class="field"><label for="versionStyle">VERSION STYLE *</label><select id="versionStyle" name="versionStyle" required><option value="">Select version</option><option>Original / Official</option><option>Slowed + Reverb</option><option>Super Slowed</option><option>Sped Up</option><option>Nightcore</option><option>Lo-fi</option><option>Remix</option><option>Instrumental</option><option>Other</option></select></div>
+          <div class="field"><label for="mood">MOOD / VIBE</label><input id="mood" name="mood" placeholder="Night drive, emotional, chill..."></div>
+        </div>
+        <div class="grid">
+          <div class="field"><label for="genre">GENRE</label><input id="genre" name="genre" placeholder="DHH, Indie, Pop..."></div>
+          <div class="field"><label for="language">LANGUAGE</label><input id="language" name="language" placeholder="Hindi, Punjabi, Bengali..."></div>
+        </div>
+        <div class="grid">
+          <div class="field"><label for="releaseType">RELEASE TYPE</label><select id="releaseType" name="releaseType"><option value="">Select type</option><option>Single</option><option>Album</option><option>EP</option><option>Mixtape</option><option>Other</option></select></div>
+          <div class="field"><label for="album">ALBUM / EP NAME <span class="optional">OPTIONAL</span></label><input id="album" name="album" placeholder="Album or EP"></div>
+        </div>
+        <div class="field"><label for="releaseYear">RELEASE YEAR <span class="optional">OPTIONAL</span></label><input id="releaseYear" name="releaseYear" type="number" min="1900" max="2100" placeholder="2026"></div>
+        <div class="field"><label for="lyrics">LYRICS <span class="optional">OPTIONAL</span></label><textarea id="lyrics" name="lyrics" placeholder="Paste lyrics here..."></textarea></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><div class="section-title">Song credits</div><div class="section-num">02 / 05</div></div>
+        <div class="grid">
+          <div class="field"><label for="singer">SINGER / VOCALIST</label><input id="singer" name="singer" placeholder="Singer name"></div>
+          <div class="field"><label for="composer">COMPOSER</label><input id="composer" name="composer" placeholder="Composer name"></div>
+          <div class="field"><label for="lyricist">LYRICIST</label><input id="lyricist" name="lyricist" placeholder="Lyricist name"></div>
+          <div class="field"><label for="producer">MUSIC PRODUCER</label><input id="producer" name="producer" placeholder="Producer name"></div>
+        </div>
+        <div class="field"><label for="label">MUSIC LABEL</label><input id="label" name="label" placeholder="Label name"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><div class="section-title">Original song & artist links</div><div class="section-num">03 / 05</div></div>
+        <div class="field"><label for="originalVideo">ORIGINAL MUSIC VIDEO / AUDIO URL</label><input id="originalVideo" name="originalVideo" type="url" placeholder="https://youtube.com/..."></div>
+        <div class="grid">
+          <div class="field"><label for="spotify">SPOTIFY LINK</label><input id="spotify" name="spotify" type="url" placeholder="https://open.spotify.com/..."></div>
+          <div class="field"><label for="appleMusic">APPLE MUSIC LINK</label><input id="appleMusic" name="appleMusic" type="url" placeholder="https://music.apple.com/..."></div>
+          <div class="field"><label for="artistInstagram">ARTIST INSTAGRAM</label><input id="artistInstagram" name="artistInstagram" type="url" placeholder="https://instagram.com/..."></div>
+          <div class="field"><label for="artistYouTube">ARTIST YOUTUBE</label><input id="artistYouTube" name="artistYouTube" type="url" placeholder="https://youtube.com/@..."></div>
+          <div class="field"><label for="artistSpotify">ARTIST SPOTIFY</label><input id="artistSpotify" name="artistSpotify" type="url" placeholder="Artist profile URL"></div>
+          <div class="field"><label for="featuredInstagram">FEATURED ARTIST INSTAGRAM</label><input id="featuredInstagram" name="featuredInstagram" type="url" placeholder="Optional profile URL"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><div class="section-title">Target YouTube video</div><div class="section-num">04 / 05</div></div>
+        <div class="field"><label for="songUrl">UNLISTED VIDEO LINK *</label><input id="songUrl" name="songUrl" type="url" required placeholder="https://youtu.be/xxxxxxxxxxx"><div class="hint">Enter the unlisted video you want TIS to optimize. The connected YouTube account must own the video or have permission to edit it.</div></div>
+        <div class="field"><label for="playlistName">PLAYLIST NAME <span class="optional">OPTIONAL</span></label><input id="playlistName" name="playlistName" placeholder="Playlist title"></div>
+        <div class="field"><label for="playlistUrl">PLAYLIST URL <span class="optional">OPTIONAL</span></label><input id="playlistUrl" name="playlistUrl" type="url" placeholder="https://youtube.com/playlist?list=..."></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><div class="section-title">TIS publishing details</div><div class="section-num">05 / 05</div></div>
+        <div class="grid">
+          <div class="field"><label for="tisInstagram">TIS INSTAGRAM</label><input id="tisInstagram" name="tisInstagram" type="url" placeholder="https://instagram.com/..."></div>
+          <div class="field"><label for="tisYouTube">TIS YOUTUBE</label><input id="tisYouTube" name="tisYouTube" type="url" placeholder="https://youtube.com/@..."></div>
+        </div>
+        <div class="field"><label for="tisLink">TIS WEBSITE / LINK</label><input id="tisLink" name="tisLink" type="url" placeholder="https://..."></div>
+        <div class="field"><label for="copyrightEmail">COPYRIGHT CONTACT EMAIL</label><input id="copyrightEmail" name="copyrightEmail" type="email" placeholder="contact@example.com"></div>
+        <div class="field"><label for="customMessage">CUSTOM MESSAGE <span class="optional">OPTIONAL</span></label><textarea id="customMessage" name="customMessage" placeholder="Any additional note for this release..."></textarea></div>
+        <div class="note">Your submitted details will be used to prepare a preview. You will review and approve the SEO content before any YouTube metadata is changed.</div>
+      </section>
+    </form>
+  </main>
+
+  <div class="actions">
+    <div class="actions-inner">
+      <button class="btn btn-secondary" type="button" id="clearBtn">Clear</button>
+      <button class="btn btn-primary" type="submit" form="seoForm">Continue to SEO preview <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      try { tg.setHeaderColor('#ffffff'); tg.setBackgroundColor('#f5f5f5'); } catch(e) {}
+    }
+
+    const form = document.getElementById('seoForm');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      form.reset();
+      showToast('Form cleared.');
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const data = Object.fromEntries(new FormData(form).entries());
+      const url = data.songUrl.trim();
+      const validYouTube = /^(https?:\/\/)?(www\.)?(youtube\.com\/(watch\?v=|shorts\/|live\/)|youtu\.be\/)[\w-]{11}/i.test(url);
+      if (!validYouTube) {
+        document.getElementById('songUrl').focus();
+        showToast('Please enter a valid YouTube video URL.');
+        return;
+      }
+      // Frontend preview hand-off will be connected to n8n in the next setup step.
+      sessionStorage.setItem('tisSeoSubmission', JSON.stringify(data));
+      showToast('Details validated. Next: connect the n8n workflow.');
+      console.log('TIS form submission ready:', data);
+    });
+  </script>
+</body>
+</html>
